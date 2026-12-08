@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "digit-be",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "containers": [
+    {
+      "name": "digit-be-container",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BACKEND_CONTAINER",
+        "class_name": "BackendContainer"
+      }
+    ]
+  },
+  "exports": {
+    "BackendContainer": {
+      "type": "durable-object",
+      "storage": "sqlite",
+      "container": "digit-be-container"
+    }
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "JWT_EXPIRES_IN": "7d",
+    "SLOT_DURATION_MINUTES": "10",
+    "DEFAULT_SINGLE_MULTIPLIER": "2",
+    "DEFAULT_DOUBLE_MULTIPLIER": "2",
+    "COINS_PER_INR": "1",
+    "MIN_WITHDRAWAL_COINS": "100",
+    "KEEP_ALIVE_ENABLED": "false",
+    "QFIX_BASE_URL": "https://www.eduqfix.comsss",
+    "CONTAINER_INSTANCE_TYPE": "basic",
+    "CONTAINER_INACTIVITY_TIMEOUT_MS": "1800000"
+  }
+}
